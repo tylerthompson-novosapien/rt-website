@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Theme tokens — neutral starter palette.
+ *
+ * Colors are HSL triplets (no hsl() wrapper) so Tailwind can apply opacity
+ * modifiers like bg-primary/20. To rebrand:
+ *   1. Update the values in :root and [data-theme="dark"] below.
+ *   2. Always update BOTH themes — never only light or only dark.
+ *   3. Do not add one-off colors in component files; extend tokens here.
+ */
+@layer base {
+	:root {
+		--background: 0 0% 100%;
+		--foreground: 0 0% 10%;
+		--card: 0 0% 100%;
+		--card-foreground: 0 0% 10%;
+		--popover: 0 0% 100%;
+		--popover-foreground: 0 0% 10%;
+		--primary: 0 0% 10%;
+		--primary-foreground: 0 0% 98%;
+		--secondary: 0 0% 96%;
+		--secondary-foreground: 0 0% 20%;
+		--muted: 0 0% 96%;
+		--muted-foreground: 0 0% 45%;
+		--accent: 0 0% 96%;
+		--accent-foreground: 0 0% 10%;
+		--destructive: 0 84% 60%;
+		--destructive-foreground: 0 0% 98%;
+		--border: 0 0% 90%;
+		--input: 0 0% 90%;
+		--ring: 0 0% 10%;
+		--radius: 0.5rem;
+		--chart-1: 220 70% 50%;
+		--chart-2: 160 60% 45%;
+		--chart-3: 30 80% 55%;
+		--chart-4: 280 65% 60%;
+		--chart-5: 340 75% 55%;
+	}
+
+	[data-theme="dark"] {
+		--background: 0 0% 10%;
+		--foreground: 0 0% 98%;
+		--card: 0 0% 13%;
+		--card-foreground: 0 0% 98%;
+		--popover: 0 0% 13%;
+		--popover-foreground: 0 0% 98%;
+		--primary: 0 0% 98%;
+		--primary-foreground: 0 0% 10%;
+		--secondary: 0 0% 15%;
+		--secondary-foreground: 0 0% 98%;
+		--muted: 0 0% 15%;
+		--muted-foreground: 0 0% 60%;
+		--accent: 0 0% 15%;
+		--accent-foreground: 0 0% 98%;
+		--destructive: 0 62% 50%;
+		--destructive-foreground: 0 0% 98%;
+		--border: 0 0% 20%;
+		--input: 0 0% 20%;
+		--ring: 0 0% 85%;
+		--chart-1: 220 70% 50%;
+		--chart-2: 160 60% 45%;
+		--chart-3: 30 80% 55%;
+		--chart-4: 280 65% 60%;
+		--chart-5: 340 75% 55%;
+	}
+}
+
+body {
+	background: hsl(var(--background));
+	color: hsl(var(--foreground));
+	font-family: var(--font-geist-sans), sans-serif;
+	overflow-x: clip;
+	position: relative;
+	min-height: 100vh;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+html,
+body {
+	max-width: 100%;
+}
+
+/* Cookie consent banner positioning — required by react-cookie-consent */
+.CookieConsent {
+	position: fixed !important;
+	bottom: 0 !important;
+	left: 0 !important;
+	right: 0 !important;
+	width: 100% !important;
+	z-index: 999 !important;
+}
+
+.CookieConsent__overlay {
+	display: none !important;
+}
+
+/* SEO and accessibility utilities */
+@layer utilities {
+	/* Touch target optimization for mobile (WCAG 2.5.5) */
+	.touch-target {
+		min-height: 48px;
+		min-width: 48px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	/* Screen reader only content */
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border-width: 0;
+	}
+
+	/* Focus visible for keyboard navigation */
+	*:focus-visible {
+		outline: 2px solid hsl(var(--ring));
+		outline-offset: 2px;
+		border-radius: 2px;
+	}
+
+	/* Skip to main content link */
+	.skip-link {
+		position: absolute;
+		top: -40px;
+		left: 0;
+		background: hsl(var(--background));
+		color: hsl(var(--foreground));
+		padding: 0.5rem 1rem;
+		text-decoration: none;
+		z-index: 100;
+		border-radius: var(--radius);
+		font-weight: 500;
+	}
+
+	.skip-link:focus {
+		top: 0.5rem;
+		left: 0.5rem;
+	}
+
+	/* iOS/Android minimum interactive size */
+	button,
+	a,
+	input[type="submit"],
+	input[type="button"],
+	select,
+	textarea {
+		min-height: 44px;
+	}
+
+	/* Print styles */
+	@media print {
+		.no-print {
+			display: none !important;
+		}
+
+		a[href]::after {
+			content: " (" attr(href) ")";
+		}
+
+		.page-break-before {
+			page-break-before: always;
+		}
+
+		.page-break-after {
+			page-break-after: always;
+		}
+
+		.avoid-page-break {
+			page-break-inside: avoid;
+		}
+	}
+
+	/* Reduced motion */
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}
